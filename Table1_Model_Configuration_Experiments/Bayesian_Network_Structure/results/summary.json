@@ -1,0 +1,47 @@
+{
+  "n_observations": 4020,
+  "candidate_models": [
+    "Direct configuration",
+    "Naive Bayes",
+    "Tree-augmented naive Bayes",
+    "General learned BN"
+  ],
+  "selection_metric": "unweighted mean of three inner-fold log losses",
+  "selection_frequency": {
+    "Direct configuration": 1,
+    "Naive Bayes": 0,
+    "Tree-augmented naive Bayes": 4,
+    "General learned BN": 0
+  },
+  "mean_outer_fold_metrics": {
+    "accuracy": 0.91642398836322,
+    "macro_f1": 0.9155181610050327,
+    "auc_early": 0.967747385201662,
+    "log_loss": 0.20422106787847563,
+    "brier": 0.059783077721335176
+  },
+  "sd_outer_fold_metrics": {
+    "accuracy": 0.027703008483934137,
+    "macro_f1": 0.02858450896260646,
+    "auc_early": 0.005638340258071829,
+    "log_loss": 0.02778126048992673,
+    "brier": 0.010891966417902223
+  },
+  "pooled_oof_metrics": {
+    "accuracy": 0.9164179104477612,
+    "macro_f1": 0.915696002300834,
+    "auc_early": 0.9644297050952151,
+    "log_loss": 0.20422276900256509,
+    "brier": 0.05978409009932373
+  },
+  "sklearn_version": "1.8.0",
+  "python_version": "3.13.5",
+  "seed": 42,
+  "bdeu_equivalent_sample_size": 5,
+  "data": "Disease with Weather(10).xlsx",
+  "outer_splits": "grouped_folds_corrected_reference.csv",
+  "dataset_sha256": "fadb85d4d9f76de6a3022574ac359b33aed7e75a9e8bec1ae0c0195798bcf2fd",
+  "fold_assignments_sha256": "a43f212d8f6a1a51037476891806c25aa35f60c952834cc0807a5bf0a45e70d0",
+  "label_convention": "0 Late Blight; 1 Early Blight",
+  "protocol_note": "Outer corrected grouped folds; inner StratifiedGroupKFold; train-only tertiles; train-only learned BIC DAG and TAN edges; no hyperparameter search beyond structure; not a historical Table 1 replication"
+}

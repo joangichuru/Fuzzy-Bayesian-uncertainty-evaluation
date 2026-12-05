@@ -1,0 +1,17 @@
+ outer_fold           chosen_structure
+          1       Direct configuration
+          2 Tree-augmented naive Bayes
+          3 Tree-augmented naive Bayes
+          4 Tree-augmented naive Bayes
+          5 Tree-augmented naive Bayes
+
+Mean outer-fold metrics:
+{
+  "accuracy": 0.91642398836322,
+  "macro_f1": 0.9155181610050327,
+  "auc_early": 0.967747385201662,
+  "log_loss": 0.20422106787847563,
+  "brier": 0.059783077721335176
+}
+
+Selection frequency: {'Direct configuration': 1, 'Naive Bayes': 0, 'Tree-augmented naive Bayes': 4, 'General learned BN': 0}

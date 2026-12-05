@@ -1,0 +1,6 @@
+outer_fold,n_train,n_test,chosen_structure,selection_metric,inner_logloss_direct_configuration,inner_logloss_naive_bayes,inner_logloss_tree_augmented_naive_bayes,inner_logloss_general_learned_bn
+1,3215,805,Direct configuration,mean_inner_log_loss,0.21031468506840634,0.2761068456034918,0.21093575802058606,0.2146337088301443
+2,3215,805,Tree-augmented naive Bayes,mean_inner_log_loss,0.20854707952350346,0.26559267310432405,0.2058185091217918,0.21023803907779448
+3,3217,803,Tree-augmented naive Bayes,mean_inner_log_loss,0.20100901846484942,0.2643627336206063,0.19928093652415782,0.2048161484899008
+4,3216,804,Tree-augmented naive Bayes,mean_inner_log_loss,0.21405693742327592,0.2718824329333869,0.20910126046651942,0.21342032865608096
+5,3217,803,Tree-augmented naive Bayes,mean_inner_log_loss,0.20486144406925935,0.2640121930684169,0.20360738918623475,0.2124189479238032
