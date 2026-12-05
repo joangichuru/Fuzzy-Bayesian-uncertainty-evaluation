@@ -1,0 +1,147 @@
+{
+  "experiment": "Gaussian fuzzy-rule weighting ablation",
+  "seed": 42,
+  "data_sha256": "fadb85d4d9f76de6a3022574ac359b33aed7e75a9e8bec1ae0c0195798bcf2fd",
+  "observations": 4020,
+  "unique_predictor_triples": 2742,
+  "source_labels": {
+    "0": "Late Blight",
+    "1": "Early Blight"
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  },
+  "holdout": {
+    "n_train": 2814,
+    "n_test": 1206,
+    "unweighted_accuracy": 0.9552238805970149,
+    "weighted_accuracy": 0.9601990049751243,
+    "unweighted_correct": 1152,
+    "weighted_correct": 1158,
+    "changed": 6,
+    "corrected": 6,
+    "regressed": 0
+  },
+  "grouped_five_fold": {
+    "folds": [
+      {
+        "fold": 1,
+        "n_train": 3215,
+        "n_test": 805,
+        "unweighted_accuracy": 0.9614906832298137,
+        "weighted_accuracy": 0.9627329192546584,
+        "unweighted_correct": 774,
+        "weighted_correct": 775,
+        "changed": 1,
+        "corrected": 1,
+        "regressed": 0
+      },
+      {
+        "fold": 2,
+        "n_train": 3215,
+        "n_test": 805,
+        "unweighted_accuracy": 0.9664596273291925,
+        "weighted_accuracy": 0.9664596273291925,
+        "unweighted_correct": 778,
+        "weighted_correct": 778,
+        "changed": 8,
+        "corrected": 4,
+        "regressed": 4
+      },
+      {
+        "fold": 3,
+        "n_train": 3217,
+        "n_test": 803,
+        "unweighted_accuracy": 0.9476961394769614,
+        "weighted_accuracy": 0.9476961394769614,
+        "unweighted_correct": 761,
+        "weighted_correct": 761,
+        "changed": 0,
+        "corrected": 0,
+        "regressed": 0
+      },
+      {
+        "fold": 4,
+        "n_train": 3216,
+        "n_test": 804,
+        "unweighted_accuracy": 0.9676616915422885,
+        "weighted_accuracy": 0.9701492537313433,
+        "unweighted_correct": 778,
+        "weighted_correct": 780,
+        "changed": 2,
+        "corrected": 2,
+        "regressed": 0
+      },
+      {
+        "fold": 5,
+        "n_train": 3217,
+        "n_test": 803,
+        "unweighted_accuracy": 0.962640099626401,
+        "weighted_accuracy": 0.9651307596513076,
+        "unweighted_correct": 773,
+        "weighted_correct": 775,
+        "changed": 2,
+        "corrected": 2,
+        "regressed": 0
+      }
+    ],
+    "summary": {
+      "unweighted_mean_accuracy": 0.9611896482409314,
+      "unweighted_sd_accuracy": 0.007967578586603782,
+      "weighted_mean_accuracy": 0.9624337398886927,
+      "weighted_sd_accuracy": 0.008664542880737055,
+      "total_changed": 13,
+      "total_corrected": 9,
+      "total_regressed": 4,
+      "total_unweighted_correct": 3864,
+      "total_weighted_correct": 3869
+    }
+  },
+  "nested_grouped_weighting_selection": {
+    "folds": [
+      {
+        "fold": 1,
+        "selected": "weighted",
+        "inner_unweighted_mean_accuracy": 0.955837030887741,
+        "inner_weighted_mean_accuracy": 0.9614363711726795,
+        "outer_selected_accuracy": 0.9627329192546584,
+        "outer_test_size": 805
+      },
+      {
+        "fold": 2,
+        "selected": "weighted",
+        "inner_unweighted_mean_accuracy": 0.9614265090938519,
+        "inner_weighted_mean_accuracy": 0.9623607960321956,
+        "outer_selected_accuracy": 0.9664596273291925,
+        "outer_test_size": 805
+      },
+      {
+        "fold": 3,
+        "selected": "weighted",
+        "inner_unweighted_mean_accuracy": 0.9648779466223685,
+        "inner_weighted_mean_accuracy": 0.9673643507314907,
+        "outer_selected_accuracy": 0.9476961394769614,
+        "outer_test_size": 803
+      },
+      {
+        "fold": 4,
+        "selected": "weighted",
+        "inner_unweighted_mean_accuracy": 0.9601998548650936,
+        "inner_weighted_mean_accuracy": 0.9629992344052621,
+        "outer_selected_accuracy": 0.9701492537313433,
+        "outer_test_size": 804
+      },
+      {
+        "fold": 5,
+        "selected": "weighted",
+        "inner_unweighted_mean_accuracy": 0.9589691110989286,
+        "inner_weighted_mean_accuracy": 0.9617650104465522,
+        "outer_selected_accuracy": 0.9651307596513076,
+        "outer_test_size": 803
+      }
+    ],
+    "mean_outer_selected_accuracy": 0.9624337398886927
+  }
+}
