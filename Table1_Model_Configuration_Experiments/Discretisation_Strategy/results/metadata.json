@@ -1,0 +1,10 @@
+{
+  "n_rows": 4020,
+  "sklearn_version": "1.8.0",
+  "outer_folds": "corrected grouped fixed mapping; row order must be unchanged",
+  "inner_folds": "3-fold StratifiedGroupKFold(random_state=42+outer_fold)",
+  "class_labels": "0 Late Blight; 1 Early Blight; p_early scores",
+  "comparison": "train-only tertiles vs train-only Q1/Q3, fixed direct conditional 27-cell BDeu ESS 5",
+  "selection_criterion": "lowest mean inner-fold log-loss",
+  "dataset_included": false
+}
