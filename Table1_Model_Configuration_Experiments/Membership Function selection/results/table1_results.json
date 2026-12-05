@@ -1,0 +1,304 @@
+{
+  "dataset_sha256": "fadb85d4d9f76de6a3022574ac359b33aed7e75a9e8bec1ae0c0195798bcf2fd",
+  "n_records": 4020,
+  "n_unique_predictor_triples": 2742,
+  "source_label_definition": {
+    "0": "Late Blight",
+    "1": "Early Blight"
+  },
+  "features": [
+    "Temperature",
+    "Humidity",
+    "Visibility"
+  ],
+  "random_state": 42,
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  },
+  "analysis_note": "Reconstruction; not the submitted hybrid classifier. Original historical results used a fixed Gaussian rule base for non-Gaussian families.",
+  "corrected_holdout": [
+    {
+      "family": "gaussian",
+      "n_train": 2814,
+      "n_test": 1206,
+      "accuracy": 0.9601990049751243,
+      "balanced_accuracy": 0.9597930199273368,
+      "macro_f1": 0.9601304740704825,
+      "correct": 1158
+    },
+    {
+      "family": "bell",
+      "n_train": 2814,
+      "n_test": 1206,
+      "accuracy": 0.9502487562189055,
+      "balanced_accuracy": 0.9495541120775075,
+      "macro_f1": 0.9501169177825329,
+      "correct": 1146
+    },
+    {
+      "family": "sigmoid",
+      "n_train": 2814,
+      "n_test": 1206,
+      "accuracy": 0.8897180762852405,
+      "balanced_accuracy": 0.8870334691181327,
+      "macro_f1": 0.8881004819971383,
+      "correct": 1073
+    }
+  ],
+  "grouped_cv": {
+    "folds": [
+      {
+        "fold": 1,
+        "family": "gaussian",
+        "n_train": 3215,
+        "n_test": 805,
+        "accuracy": 0.9627329192546584,
+        "balanced_accuracy": 0.962318401937046,
+        "macro_f1": 0.9626701868500129,
+        "correct": 775
+      },
+      {
+        "fold": 1,
+        "family": "bell",
+        "n_train": 3215,
+        "n_test": 805,
+        "accuracy": 0.9590062111801242,
+        "balanced_accuracy": 0.9585567277758561,
+        "macro_f1": 0.9589329524215877,
+        "correct": 772
+      },
+      {
+        "fold": 1,
+        "family": "sigmoid",
+        "n_train": 3215,
+        "n_test": 805,
+        "accuracy": 0.8596273291925466,
+        "balanced_accuracy": 0.8561267727429955,
+        "macro_f1": 0.8561019633029555,
+        "correct": 692
+      },
+      {
+        "fold": 2,
+        "family": "gaussian",
+        "n_train": 3215,
+        "n_test": 805,
+        "accuracy": 0.9664596273291925,
+        "balanced_accuracy": 0.9666098323387327,
+        "macro_f1": 0.9664428494011897,
+        "correct": 778
+      },
+      {
+        "fold": 2,
+        "family": "bell",
+        "n_train": 3215,
+        "n_test": 805,
+        "accuracy": 0.9627329192546584,
+        "balanced_accuracy": 0.9624183006535948,
+        "macro_f1": 0.9626775713067023,
+        "correct": 775
+      },
+      {
+        "fold": 2,
+        "family": "sigmoid",
+        "n_train": 3215,
+        "n_test": 805,
+        "accuracy": 0.9254658385093167,
+        "balanced_accuracy": 0.9238420005683433,
+        "macro_f1": 0.9249459237711644,
+        "correct": 745
+      },
+      {
+        "fold": 3,
+        "family": "gaussian",
+        "n_train": 3217,
+        "n_test": 803,
+        "accuracy": 0.9476961394769614,
+        "balanced_accuracy": 0.9471534115601912,
+        "macro_f1": 0.9475848563968667,
+        "correct": 761
+      },
+      {
+        "fold": 3,
+        "family": "bell",
+        "n_train": 3217,
+        "n_test": 803,
+        "accuracy": 0.9402241594022416,
+        "balanced_accuracy": 0.9394611038678835,
+        "macro_f1": 0.9400522583053379,
+        "correct": 755
+      },
+      {
+        "fold": 3,
+        "family": "sigmoid",
+        "n_train": 3217,
+        "n_test": 803,
+        "accuracy": 0.8916562889165629,
+        "balanced_accuracy": 0.8891041162227603,
+        "macro_f1": 0.8902152134455367,
+        "correct": 716
+      },
+      {
+        "fold": 4,
+        "family": "gaussian",
+        "n_train": 3216,
+        "n_test": 804,
+        "accuracy": 0.9701492537313433,
+        "balanced_accuracy": 0.969650056043051,
+        "macro_f1": 0.9700892857142858,
+        "correct": 780
+      },
+      {
+        "fold": 4,
+        "family": "bell",
+        "n_train": 3216,
+        "n_test": 804,
+        "accuracy": 0.9713930348258707,
+        "balanced_accuracy": 0.9709288284215676,
+        "macro_f1": 0.9713387198519507,
+        "correct": 781
+      },
+      {
+        "fold": 4,
+        "family": "sigmoid",
+        "n_train": 3216,
+        "n_test": 804,
+        "accuracy": 0.9266169154228856,
+        "balanced_accuracy": 0.9248930227949691,
+        "macro_f1": 0.926040148119275,
+        "correct": 745
+      },
+      {
+        "fold": 5,
+        "family": "gaussian",
+        "n_train": 3217,
+        "n_test": 803,
+        "accuracy": 0.9651307596513076,
+        "balanced_accuracy": 0.9651021295089092,
+        "macro_f1": 0.9651021295089092,
+        "correct": 775
+      },
+      {
+        "fold": 5,
+        "family": "bell",
+        "n_train": 3217,
+        "n_test": 803,
+        "accuracy": 0.9476961394769614,
+        "balanced_accuracy": 0.9471534115601912,
+        "macro_f1": 0.9475848563968667,
+        "correct": 761
+      },
+      {
+        "fold": 5,
+        "family": "sigmoid",
+        "n_train": 3217,
+        "n_test": 803,
+        "accuracy": 0.9115815691158157,
+        "balanced_accuracy": 0.9094741416775316,
+        "macro_f1": 0.9106951813022686,
+        "correct": 732
+      }
+    ],
+    "summary": {
+      "gaussian": {
+        "mean_accuracy": 0.9624337398886927,
+        "sample_std_accuracy": 0.008664542880737055
+      },
+      "bell": {
+        "mean_accuracy": 0.9562104928279712,
+        "sample_std_accuracy": 0.012338200218209975
+      },
+      "sigmoid": {
+        "mean_accuracy": 0.9029895882314255,
+        "sample_std_accuracy": 0.028044534826769472
+      }
+    }
+  },
+  "nested_grouped_cv": {
+    "folds": [
+      {
+        "outer_fold": 1,
+        "selected_by_inner_cv": "gaussian",
+        "inner_cv_mean_accuracies": {
+          "gaussian": 0.9614363711726795,
+          "bell": 0.9527264152010603,
+          "sigmoid": 0.88710327249881
+        },
+        "family": "gaussian",
+        "n_train": 3215,
+        "n_test": 805,
+        "accuracy": 0.9627329192546584,
+        "balanced_accuracy": 0.962318401937046,
+        "macro_f1": 0.9626701868500129,
+        "correct": 775
+      },
+      {
+        "outer_fold": 2,
+        "selected_by_inner_cv": "gaussian",
+        "inner_cv_mean_accuracies": {
+          "gaussian": 0.9623607960321956,
+          "bell": 0.9614270892161358,
+          "sigmoid": 0.9004585576593689
+        },
+        "family": "gaussian",
+        "n_train": 3215,
+        "n_test": 805,
+        "accuracy": 0.9664596273291925,
+        "balanced_accuracy": 0.9666098323387327,
+        "macro_f1": 0.9664428494011897,
+        "correct": 778
+      },
+      {
+        "outer_fold": 3,
+        "selected_by_inner_cv": "gaussian",
+        "inner_cv_mean_accuracies": {
+          "gaussian": 0.9673643507314907,
+          "bell": 0.9623898021463945,
+          "sigmoid": 0.9036167433733356
+        },
+        "family": "gaussian",
+        "n_train": 3217,
+        "n_test": 803,
+        "accuracy": 0.9476961394769614,
+        "balanced_accuracy": 0.9471534115601912,
+        "macro_f1": 0.9475848563968667,
+        "correct": 761
+      },
+      {
+        "outer_fold": 4,
+        "selected_by_inner_cv": "gaussian",
+        "inner_cv_mean_accuracies": {
+          "gaussian": 0.9629992344052621,
+          "bell": 0.9574042458491916,
+          "sigmoid": 0.8868213603973194
+        },
+        "family": "gaussian",
+        "n_train": 3216,
+        "n_test": 804,
+        "accuracy": 0.9701492537313433,
+        "balanced_accuracy": 0.969650056043051,
+        "macro_f1": 0.9700892857142858,
+        "correct": 780
+      },
+      {
+        "outer_fold": 5,
+        "selected_by_inner_cv": "gaussian",
+        "inner_cv_mean_accuracies": {
+          "gaussian": 0.9617650104465522,
+          "bell": 0.9567939425951596,
+          "sigmoid": 0.8995950456396704
+        },
+        "family": "gaussian",
+        "n_train": 3217,
+        "n_test": 803,
+        "accuracy": 0.9651307596513076,
+        "balanced_accuracy": 0.9651021295089092,
+        "macro_f1": 0.9651021295089092,
+        "correct": 775
+      }
+    ],
+    "mean_outer_accuracy": 0.9624337398886927,
+    "sample_std_outer_accuracy": 0.008664542880737055
+  }
+}
