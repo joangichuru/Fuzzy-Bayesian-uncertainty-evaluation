@@ -1,0 +1,12 @@
+{
+  "dataset_rows": 4020,
+  "folds_file": "grouped_folds_corrected_reference.csv",
+  "split": "corrected 5-fold grouped, no exact T/H/V triple in train and test",
+  "discretization": "train-only tertiles",
+  "memberships": "training state means and population standard deviations, Gaussian",
+  "smoothing": "BDeu ESS 5, 27 configurations x 2 classes",
+  "positive_class": "Late Blight, original label 0",
+  "model_selection": "none; pre-specified ablations, not nested selection",
+  "summary": "unweighted five-fold means; no inferential statistical tests",
+  "scikit_learn": "1.8.0"
+}
