@@ -1,0 +1,21 @@
+{
+  "n_rows": 4020,
+  "fold_sizes": {
+    "1": 805,
+    "2": 805,
+    "3": 803,
+    "4": 804,
+    "5": 803
+  },
+  "positive_class": "Late Blight (original code 0)",
+  "features": [
+    "Temperature",
+    "Humidity",
+    "Visibility"
+  ],
+  "scikit_learn_version": "1.8.0",
+  "outer_folds": "fixed corrected group-aware assignment CSV",
+  "inner_cv": "StratifiedGroupKFold(3,shuffle=True,random_state=42)",
+  "hyperparameter_selection": "train-only inner ROC-AUC maximization",
+  "metrics": "unweighted mean of five outer folds"
+}
