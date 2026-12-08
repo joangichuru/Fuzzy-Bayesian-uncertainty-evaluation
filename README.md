@@ -1,33 +1,43 @@
-# Fuzzy–Bayesian uncertainty integration — research code
+# WP5 — Probability calibration, reliability, and uncertainty audit
 
-**Manuscript:** *Evaluating Semantic–Probabilistic Uncertainty Integration in Fuzzy–Bayesian Inference for Potato Blight Disease Prediction*.
+Companion evidence package for the revised *Applied Sciences* fuzzy–Bayesian manuscript. This directory combines two **existing, distinct** WP5 experiment outputs rather than presenting new experiments. No confidence intervals, statistical significance tests or paired tests are included.
 
-## Status
-This is a **pre-publication reproducibility package** for author review, not yet a public GitHub release. The original `RevisedBN(4).ipynb` and dataset were not modified. The packaged notebook preserves the original experiment implementations. Only the data-file location and the final grouped-validation fold source were adapted for independent execution.
+## Directory structure
 
-## Files
-- `Fuzzy_Bayesian_Reproducibility.ipynb`: 25 code cells and one empty trailing cell, comprising the experiments and later audit, including a grouped split loaded from a CSV rather than recomputed by the installed scikit-learn version.
-- `grouped_folds_historical.csv`: 4,020 test-row-to-fold assignments giving the historical split used for manuscript Tables 8–9.
-- `grouped_folds_corrected_reference.csv`: the same rows with test fold assignments from the corrected scikit-learn `StratifiedGroupKFold` for transparency; **not used by the notebook**.
-- **Dataset not redistributed**. Download *Potato Leaf Disease Based on Weather Details* from https://www.kaggle.com/datasets/tamima1530/potato-leaf-disease-based-on-weather-details and place the original Excel file in this folder named `Disease with Weather.xlsx` before running the notebook. See `DATA_SOURCE.md`.
-- `requirements.txt`: compatible dependency ranges; `environment_tested_here.txt`: packaging test environment versions .
+- `WP5_Recalibration/`: original executable Python scripts (`integration_ablation.py`, `wp5_recalibration.py`), corrected grouped folds, `results/mean_metrics.csv`, `fold_metrics.csv`, `oof_predictions.csv`, and `protocol.json`.
+- `WP5_Initial_Calibration_Audit/`: descriptive pooled out-of-fold metrics, fixed ten-bin calibration bin counts, and original reliability PNGs for PW-FBI, UP-FBI, NFRS, HDBC, logistic regression and decision tree.
+- `WP5_Initial_Calibration_Audit/combined_four_panel_reliability.png`: same four-model illustrative figure used for the manuscript (original, **uncalibrated** scores).
+- `verify_wp5_results.py`: deterministic audit that independently recalculates classification/probability metrics from the saved recalibration out-of-fold predictions and verifies all five folds and unweighted means.
 
-## Running locally
-1. Extract this directory and start a terminal in it.
-2. Download the original dataset from Kaggle and save the Excel file as `Disease with Weather.xlsx` in the same directory as the notebook.
-3. Create a Python environment and install: `python -m pip install -r requirements.txt`.
-4. Open `Fuzzy_Bayesian_Reproducibility.ipynb` with Jupyter in this directory.
-5. Choose **Kernel → Restart & Run All**. The first cells should find `Disease with Weather.xlsx` and report **4,020** observations (Early Blight 2,066; Late Blight 1,954).
-6. Results calculated from pooled out-of-fold scores should be distinguished from averages of individual fold scores. The final prediction-consistency audit resolves a preceding tie-handling mismatch.
+## Run saved-results verification
 
-## Validation reproducibility and limitation
-The saved manuscript's grouped validation was originally produced using the **historical** implementation of `StratifiedGroupKFold(shuffle=True, random_state=42)`. A later scikit-learn bug fix modified fold allocation. The historical test fold sizes were **788, 767, 830, 781, 854**, whereas a corrected implementation yielded **805, 805, 803, 804, 803** in the audit environment.
+From this directory, install required dependencies and run:
 
-This notebook loads the historical fold IDs to reproduce the exact manuscript protocol (Tables 8–9) independent of software version. The historical fold assignment enforces exact-weather-pattern separation but has less balanced class proportions than the corrected algorithm. This difference **must not be hidden**: a new study using corrected group allocation reports different grouped performance (see `GROUPED_VALIDATION_NOTE.md`). Historical folds are retained for auditability, 
-Historical fold sizes are verified from `grouped_folds_historical.csv` and group leakage checks run before any fitting. 
+```bash
+python verify_wp5_results.py
+```
 
-## Scope
-The notebook supports the final BN/fuzzy/hybrid and uncertainty investigations, but exploratory membership function results in manuscript Table 1 require separate historical code for experiments done independently to empirically inform design choices.
+The verifier **does not require access to the source dataset** and checks the archived results. Successful verification does not independently reproduce the complete training pipeline.
 
+## Full rerun of the recalibration experiment
 
--
+1. Obtain the **original, unmodified** source dataset with 4,020 rows and original row ordering. Its workbook is not redistributed in this package.
+2. Place the workbook in `WP5_Recalibration/` using the filename `Disease with Weather.xlsx`. The saved `protocol.json` mentions the original workbook basename `Disease with Weather(10).xlsx`, but the executable script reads `Disease with Weather.xlsx`. Do not change row ordering, feature values, or label coding.
+3. From `WP5_Recalibration/`, execute `python wp5_recalibration.py` after installing `requirements.txt` dependencies. This **overwrites** the saved result files; use a copy if you want to retain the archived outputs.
+4. The source labels use `0 = Late Blight` and `1 = Early Blight`; evaluation maps `Late Blight` to positive class `1`.
+5. Outer evaluation uses the supplied corrected, five-fold stratified grouped partitions, disallowing identical Temperature/Humidity/Visibility triples across training and test. Inner **three-fold stratified grouped** cross-validation generates training-only scores to fit Platt and isotonic calibrators. The base predictor is refit to the complete outer-training fold before outer-test prediction.
+
+The original experiment's unpinned requirements are preserved. Recorded execution-environment package versions (for reference, not a guarantee of complete reproducibility): Python dependencies `numpy==2.3.5`, `pandas==2.2.3`, `scikit-learn==1.8.0`, `scipy==1.17.0`, `openpyxl==3.1.5`, `matplotlib==3.10.8`. These can be used to recreate the tested environment if compatible with your Python version.
+
+## Interpretation and scope
+
+- The main recalibration table presents **unweighted means of five outer-fold metrics**, not pooled OOF values.
+- The reliability figure and `WP5_Initial_Calibration_Audit/` describe **original uncalibrated pooled OOF scores**, and are **not** plots of the post-hoc recalibrated models. Their underlying initial audit was generated from saved WP3/WP4 OOF predictions; the originating WP3/WP4 prediction files and audit-generating code are **not bundled here**, so those plots are supplied as archived evidence rather than as an independently rerunnable figure-generation pipeline.
+- The reported HDBC pooled ECE differs by binning (approximately 0.0022 using ten equal-width bins versus 0.0241 using equal-frequency bins). Brier and log-loss provide complementary overall probability-quality measures; neither ECE nor the proper scores alone proves calibration.
+- NFRS normalized fuzzy class-support is an **uncalibrated score** before post-hoc fitting. Fuzzy membership is not a Bayesian likelihood.
+- Platt and isotonic alternatives were both evaluated descriptively. Selecting whichever performed best on outer tests would not constitute an additional unbiased model-selection protocol.
+- The dataset lacks verified external field/temporal validation. Results cannot establish practical agricultural decision utility.
+
+## Repository placement
+
+Add this folder as `WP5_Calibration_and_Uncertainty/` in the manuscript repository, alongside the WP2–WP4 packages. Preserve file names and the supplied `grouped_folds_corrected_reference.csv`. Do not upload a modified workbook under the original dataset name.

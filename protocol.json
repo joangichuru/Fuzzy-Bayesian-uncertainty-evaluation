@@ -1,0 +1,12 @@
+{
+  "data": "Disease with Weather(10).xlsx; original row order",
+  "outer": "corrected 5 grouped folds",
+  "inner": "3 StratifiedGroupKFold folds inside each outer training fold; training-only calibration labels",
+  "calibration_methods": [
+    "Platt logistic recalibration of logit input score",
+    "Isotonic regression"
+  ],
+  "positive_class": "Late Blight, source class 0",
+  "reported_statistics": "mean of five outer test folds, descriptive only",
+  "no_statistical_tests": true
+}
