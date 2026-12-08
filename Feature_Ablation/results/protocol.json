@@ -1,0 +1,41 @@
+{
+  "rows": 4020,
+  "fold_sizes": [
+    805,
+    805,
+    803,
+    804,
+    803
+  ],
+  "fixed_folds": "original complete Temperature/Humidity/Visibility grouped folds",
+  "within_train_test_full_feature_group_overlap": 0,
+  "reduced_feature_group_holdout": "NOT claimed; the same pair can occur across train/test",
+  "labels": "original 0 Late Blight positive; 1 Early Blight",
+  "feature_variants": {
+    "All three": [
+      "Temperature",
+      "Humidity",
+      "Visibility"
+    ],
+    "Without Temperature": [
+      "Humidity",
+      "Visibility"
+    ],
+    "Without Humidity": [
+      "Temperature",
+      "Visibility"
+    ],
+    "Without Visibility": [
+      "Temperature",
+      "Humidity"
+    ]
+  },
+  "re_estimation": "training-only tertiles, Gaussian membership mean/sd, priors and BDeu CPT",
+  "ess": 5.0,
+  "alpha_scheme": "ESS/(number of configurations * 2 classes)",
+  "metric_aggregation": "unweighted five-fold means; std sample SD",
+  "comparison": "paired folds, descriptive only; no significance testing",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3"
+}
