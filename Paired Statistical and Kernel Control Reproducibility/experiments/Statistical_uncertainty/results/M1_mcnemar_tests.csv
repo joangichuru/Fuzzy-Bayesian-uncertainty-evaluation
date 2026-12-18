@@ -1,0 +1,4 @@
+comparison,UP_correct_other_wrong,UP_wrong_other_correct,discordant,exact_McNemar_p
+UP-FBI vs NFRS,35,8,43,4.1934157934520044e-05
+UP-FBI vs HDBC,152,11,163,7.053599826706935e-33
+UP-FBI vs Logistic regression,21,76,97,1.7194329935998188e-08
